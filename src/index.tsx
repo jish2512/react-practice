@@ -1,13 +1,20 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { Provider } from 'react-redux';
 import './index.css';
-import App from './App';
+import NoteApp   from './components/NoteApp';
 import reportWebVitals from './reportWebVitals';
+import { NotesProvider } from './context/NoteContext';
+import { store } from './redux/store';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(
+  document.getElementById('root') as HTMLElement
+);
 root.render(
   <React.StrictMode>
-    <App />
+    <Provider store={store}>
+      <NoteApp />
+    </Provider>
   </React.StrictMode>
 );
 
